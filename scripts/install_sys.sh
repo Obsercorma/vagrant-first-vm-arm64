@@ -4,9 +4,9 @@
 
 IP=$(hostname -I | awk '{print $2}')
 #Utilisateur a créer (si vide pas de création)
-NOM=""
-MDP=""
-HDIR=""
+NOM="myboxuser"
+MDP="myboxpassword"
+HDIR="/home/myboxuser"
 
 APT_OPT="-o Dpkg::Progress-Fancy="0" -q -y"
 LOG_FILE="/vagrant/logs/install_sys.log"
@@ -34,6 +34,7 @@ apt-get install $APT_OPT \
   gnupg \
   unzip \
   keyboard-configuration \
+  git \
   console-setup \
   >> $LOG_FILE 2>&1
 
@@ -53,7 +54,8 @@ echo "=> [3]: Ajout utilisateur"
 # ajout utilisateur et autres
 if [ -n "$NOM" ] ;then
   mkdir -p $HDIR
-  adduser --home $HDIR --disabled-password --no-create-home $NOM
+  adduser --home "$HDIR" --disabled-password --gecos "" --no-create-home "$NOM"
+  usermod -aG sudo "$NOM"
   echo $NOM:$MDP | chpasswd
   chown $NOM $HDIR
   chmod 755 $HDIR

@@ -1,3 +1,4 @@
 .vagrant/
 logs/*.log
 .DS_Store
+.ssh/
