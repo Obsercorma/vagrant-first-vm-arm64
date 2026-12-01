@@ -7,7 +7,7 @@ IP=$(hostname -I | awk '{print $2}')
 APT_OPT="-o Dpkg::Progress-Fancy="0" -q -y"
 LOG_FILE="/vagrant/logs/install_web_proxy.log"
 DEBIAN_FRONTEND="noninteractive"
-WEBSERVER_HOST=192.168.56.82
+WEBSERVER_HOST=192.168.56.81
 WEBSERVER_PORT=8082
 
 echo "START - install web Server - "$IP
