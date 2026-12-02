@@ -38,7 +38,7 @@ git clone https://github.com/digininja/DVWA.git /var/www/html/dvwa
 echo "=> [4]: Configuration DVWA"
 cp /var/www/html/dvwa/config/config.inc.php.dist /var/www/html/dvwa/config/config.inc.php
 sed -i -f /dev/stdin /var/www/html/dvwa/config/config.inc.php <<'EOF'
-s|^[[:space:]]*\$_DVWA.*'db_server'.*|$_DVWA[ 'db_server' ]   = getenv('DB_SERVER') ?: 'localhost';|
+s|^[[:space:]]*\$_DVWA.*'db_server'.*|$_DVWA[ 'db_server' ]   = getenv('DB_SERVER') ?: '192.168.56.82';|
 s|^[[:space:]]*\$_DVWA.*'db_database'.*|$_DVWA[ 'db_database' ] = getenv('DB_DATABASE') ?: 'dvwa';|
 s|^[[:space:]]*\$_DVWA.*'db_user'.*|$_DVWA[ 'db_user' ]     = getenv('DB_USER') ?: 'dvwa_user';|
 s|^[[:space:]]*\$_DVWA.*'db_password'.*|$_DVWA[ 'db_password' ] = getenv('DB_PASSWORD') ?: 'dvwa_password';|

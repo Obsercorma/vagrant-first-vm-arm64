@@ -27,9 +27,9 @@ apt-get install -o Dpkg::Progress-Fancy="0" -q -y \
 
 # echo "=> [2]: Configuration du service"
 
-# echo "=> [2.1]: Configuration du service pour accepter les connexions distantes"
-# sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mariadb.conf.d/50-server.cnf
-# systemctl restart mariadb
+echo "=> [2.1]: Configuration du service pour accepter les connexions distantes"
+sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mariadb.conf.d/50-server.cnf
+systemctl restart mariadb
 
 echo "=> [2.2]: Création de l'utilisateur et de la base de données"
 
@@ -56,7 +56,7 @@ mariadb-dump \
     --triggers \
     --events \
     "$DBNAME" | mariadb \
-        -h 192.168.56.82 \
+        -h 192.168.56.81 \
         -u "$DBUSER" \
         -p"$DBPASSWD" \
         "$DBNAME"
@@ -65,7 +65,7 @@ mariadb-dump \
 if [ $? -eq 0 ]; then
     echo "[SUCCESS] Database migration completed!"
     echo "Setting up the CRONTAB for the backup process"
-    echo "0 0 * * * mariadb-dump -u $DBUSER -p$DBPASSWD --single-transaction --routines --triggers --events $DBNAME | mariadb -h 192.168.56.82 -u $DBUSER -p$DBPASSWD $DBNAME" >> /etc/crontab
+    echo "0 0 * * * mariadb-dump -u $DBUSER -p$DBPASSWD --single-transaction --routines --triggers --events $DBNAME | mariadb -h 192.168.56.81 -u $DBUSER -p$DBPASSWD $DBNAME" >> /etc/crontab
     systemctl restart cron
 else
     echo "[ERROR] Database migration failed!"

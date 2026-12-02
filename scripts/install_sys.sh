@@ -50,6 +50,11 @@ sed -i 's/^XKBVARIANT=.*/XKBVARIANT="latin9"/' /etc/default/keyboard
 setupcon || true
 # /usr/bin/localectl set-keymap fr
 
+# Only allow public key authentication for SSH
+sed -i 's/^#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
+sed -i 's/^#PubkeyAuthentication yes/PubkeyAuthentication yes/' /etc/ssh/sshd_config
+systemctl restart sshd
+
 echo "=> [3]: Ajout utilisateur"
 # ajout utilisateur et autres
 if [ -n "$NOM" ] ;then

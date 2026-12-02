@@ -49,8 +49,12 @@ chmod 600 "$SSH_DIR/config"
 chmod 600 "$KEY"
 
 mkdir -p /vagrant/.ssh
+mkdir -p /home/vagrant/.ssh
 cp "$KEY.pub" /vagrant/.ssh/bastion_rsa.pub
+cp "$KEY" /vagrant/.ssh/bastion_rsa
 chmod 644 /vagrant/.ssh/bastion_rsa.pub
+chmod 600 /vagrant/.ssh/bastion_rsa
+cat /vagrant/.ssh/ext_key.pub >> /home/vagrant/.ssh/authorized_keys
 
 echo "=> [4]: Testing SSH configuration"
 
